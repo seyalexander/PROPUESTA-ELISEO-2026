@@ -1,0 +1,43 @@
+:host {
+  --color-primario: #003d82;
+  --color-acento: #d4af37;
+  --color-fondo: #f8f9fa;
+  display: block;
+  height: 100vh;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.sidebar {
+  transition: transform 0.3s ease;
+}
+
+.sidebar.active {
+  transform: translateX(0);
+}
+
+@media (max-width: 1024px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 64px;
+    width: 256px;
+    z-index: 40;
+    transform: translateX(-100%);
+  }
+
+  .sidebar.active {
+    transform: translateX(0);
+  }
+}
+
+.text-primario {
+  color: var(--color-primario);
+}
+
+.bg-primario {
+  background-color: var(--color-primario);
+}
