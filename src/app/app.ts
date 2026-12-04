@@ -1,6 +1,8 @@
 import { Component, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
+import { PdfGeneratorService } from './services/pdf-generator.service';
+
 
 
 export interface TecnologiaPropuesta {
@@ -48,6 +50,8 @@ export interface FaseCronograma {
 })
 export class App {
   private readonly MOSTRAR_SECCION_PRECIO = false;
+
+  constructor(private pdfService: PdfGeneratorService) {}
 
   readonly colegio = {
     nombre: 'Colegio Eliseo',
@@ -325,5 +329,9 @@ export class App {
     this.asistenciaAula.update((lista) =>
       lista.map((fila) => (fila.id === id ? { ...fila, estado } : fila))
     );
+  }
+
+  descargarPropuestaPDF(): void {
+    this.pdfService.generarPdfPropuesta();
   }
 }
