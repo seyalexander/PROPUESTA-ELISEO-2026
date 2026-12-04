@@ -3,7 +3,12 @@ import { CommonModule } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { PdfGeneratorService } from './services/pdf-generator.service';
 
-
+export interface AutorPropuesta {
+  nombre: string;
+  profesion: string;
+  colegiatura: string;
+  ciudad: string;
+}
 
 export interface TecnologiaPropuesta {
   id: string;
@@ -52,6 +57,13 @@ export class App {
   private readonly MOSTRAR_SECCION_PRECIO = false;
 
   constructor(private pdfService: PdfGeneratorService) {}
+
+  readonly autor: AutorPropuesta = {
+    nombre: 'Edwin Alexander Seclen Yupanqui',
+    profesion: 'Ing. de Sistemas',
+    colegiatura: 'CIP N° 401804',
+    ciudad: 'Trujillo'
+  };
 
   readonly colegio = {
     nombre: 'Colegio Eliseo',

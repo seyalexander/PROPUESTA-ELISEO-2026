@@ -2,23 +2,29 @@
   <!-- Barra superior institucional -->
   <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-xs">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-3.5">
-      <a href="#inicio" class="flex items-center gap-3">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B2545] text-[#D99B26]">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M12 3L2 8l10 5 10-5-10-5z" />
-            <path d="M6 10.5v5.5c0 2.1 2.7 4 6 4s6-1.9 6-4v-5.5" />
-            <path d="M21 8.5v7" />
-          </svg>
-        </div>
-        <div>
-          <span class="text-base font-extrabold tracking-tight text-[#0B2545]">
-            {{ colegio.nombre }}
-          </span>
-          <span class="ml-2 rounded-full bg-[#0B2545]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#0B2545]">
-            {{ colegio.ciudad }}
-          </span>
-        </div>
-      </a>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="#inicio" class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B2545] text-[#D99B26]">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 3L2 8l10 5 10-5-10-5z" />
+              <path d="M6 10.5v5.5c0 2.1 2.7 4 6 4s6-1.9 6-4v-5.5" />
+              <path d="M21 8.5v7" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-base font-extrabold tracking-tight text-[#0B2545]">
+              {{ colegio.nombre }}
+            </span>
+            <span class="ml-2 rounded-full bg-[#0B2545]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#0B2545]">
+              {{ colegio.ciudad }}
+            </span>
+          </div>
+        </a>
+
+        <span class="hidden border-l border-slate-200 pl-4 text-xs text-slate-600 xl:inline-block">
+          Propuesta de <strong class="font-bold text-[#0B2545]">{{ autor.nombre }}</strong> · {{ autor.profesion }} · {{ autor.colegiatura }}
+        </span>
+      </div>
 
       <nav class="flex flex-wrap items-center gap-5 text-xs font-bold text-slate-700">
         <a href="#vista-docente" class="transition hover:text-[#0B2545]">Para Docentes</a>
@@ -99,6 +105,12 @@
               </svg>
               Descargar Propuesta
             </button>
+          </div>
+
+          <div class="border-t border-white/15 pt-4 text-xs text-slate-200">
+            <span class="font-extrabold uppercase tracking-wider text-[#D99B26]">Propuesta elaborada por:</span>
+            <span class="ml-1.5 font-bold text-white">{{ autor.nombre }}</span>
+            <span class="text-slate-300"> · {{ autor.profesion }} · Colegiado {{ autor.colegiatura }} · {{ autor.ciudad }}</span>
           </div>
         </div>
 
@@ -531,65 +543,74 @@
       </div>
 
       <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
-        <div class="flex items-center gap-3">
-          <svg class="h-10 w-10 shrink-0" viewBox="0 0 40 40" fill="none">
-            <rect width="40" height="40" rx="10" fill="#FEE2E2" />
-            <path d="M14 9h8l5 5v15a2 2 0 01-2 2H14a2 2 0 01-2-2V11a2 2 0 012-2z" fill="#DC2626" />
-            <path d="M22 9v5h5" fill="#FCA5A5" />
-            <text x="19.5" y="26.5" text-anchor="middle" fill="white" font-size="7" font-weight="bold" font-family="sans-serif">PDF</text>
-          </svg>
+        <div class="flex items-center gap-3.5">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-rose-50 ring-1 ring-rose-200/80">
+            <svg class="h-6 w-6" viewBox="0 0 28 28" fill="none">
+              <path d="M7 3.5H16.5L21.5 8.5V24.5H7V3.5Z" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M16.5 3.5V8.5H21.5" stroke="#E11D48" stroke-width="1.6" stroke-linejoin="round" />
+              <rect x="5" y="14.5" width="13" height="6.5" rx="1.5" fill="#E11D48" />
+              <text x="11.5" y="19.1" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="4.4" font-weight="bold">PDF</text>
+            </svg>
+          </div>
           <div>
             <p class="text-sm font-extrabold text-slate-900">PDF</p>
             <p class="text-xs text-slate-600">Guías y separatas</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-3">
-          <svg class="h-10 w-10 shrink-0" viewBox="0 0 40 40" fill="none">
-            <rect width="40" height="40" rx="10" fill="#DBEAFE" />
-            <path d="M14 9h8l5 5v15a2 2 0 01-2 2H14a2 2 0 01-2-2V11a2 2 0 012-2z" fill="#1D4ED8" />
-            <path d="M22 9v5h5" fill="#93C5FD" />
-            <text x="19.5" y="26.5" text-anchor="middle" fill="white" font-size="6.5" font-weight="bold" font-family="sans-serif">DOCX</text>
-          </svg>
+        <div class="flex items-center gap-3.5">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 ring-1 ring-blue-200/80">
+            <svg class="h-6 w-6" viewBox="0 0 28 28" fill="none">
+              <path d="M7 3.5H16.5L21.5 8.5V24.5H7V3.5Z" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M16.5 3.5V8.5H21.5" stroke="#2563EB" stroke-width="1.6" stroke-linejoin="round" />
+              <rect x="4.5" y="14.5" width="14" height="6.5" rx="1.5" fill="#2563EB" />
+              <text x="11.5" y="19.1" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="4" font-weight="bold">DOCX</text>
+            </svg>
+          </div>
           <div>
             <p class="text-sm font-extrabold text-slate-900">Word</p>
             <p class="text-xs text-slate-600">Fichas y prácticas</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-3">
-          <svg class="h-10 w-10 shrink-0" viewBox="0 0 40 40" fill="none">
-            <rect width="40" height="40" rx="10" fill="#FFEDD5" />
-            <path d="M14 9h8l5 5v15a2 2 0 01-2 2H14a2 2 0 01-2-2V11a2 2 0 012-2z" fill="#EA580C" />
-            <path d="M22 9v5h5" fill="#FDBA74" />
-            <text x="19.5" y="26.5" text-anchor="middle" fill="white" font-size="6.5" font-weight="bold" font-family="sans-serif">PPTX</text>
-          </svg>
+        <div class="flex items-center gap-3.5">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 ring-1 ring-amber-200/90">
+            <svg class="h-6 w-6" viewBox="0 0 28 28" fill="none">
+              <path d="M7 3.5H16.5L21.5 8.5V24.5H7V3.5Z" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M16.5 3.5V8.5H21.5" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round" />
+              <rect x="4.5" y="14.5" width="14" height="6.5" rx="1.5" fill="#D97706" />
+              <text x="11.5" y="19.1" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="4" font-weight="bold">PPTX</text>
+            </svg>
+          </div>
           <div>
             <p class="text-sm font-extrabold text-slate-900">PowerPoint</p>
             <p class="text-xs text-slate-600">Diapositivas</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-3">
-          <svg class="h-10 w-10 shrink-0" viewBox="0 0 40 40" fill="none">
-            <rect width="40" height="40" rx="10" fill="#D1FAE5" />
-            <path d="M14 9h8l5 5v15a2 2 0 01-2 2H14a2 2 0 01-2-2V11a2 2 0 012-2z" fill="#047857" />
-            <path d="M22 9v5h5" fill="#6EE7B7" />
-            <text x="19.5" y="26.5" text-anchor="middle" fill="white" font-size="6.5" font-weight="bold" font-family="sans-serif">XLSX</text>
-          </svg>
+        <div class="flex items-center gap-3.5">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 ring-1 ring-emerald-200/80">
+            <svg class="h-6 w-6" viewBox="0 0 28 28" fill="none">
+              <path d="M7 3.5H16.5L21.5 8.5V24.5H7V3.5Z" fill="#ECFDF5" stroke="#059669" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M16.5 3.5V8.5H21.5" stroke="#059669" stroke-width="1.6" stroke-linejoin="round" />
+              <rect x="4.5" y="14.5" width="14" height="6.5" rx="1.5" fill="#059669" />
+              <text x="11.5" y="19.1" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="4" font-weight="bold">XLSX</text>
+            </svg>
+          </div>
           <div>
             <p class="text-sm font-extrabold text-slate-900">Excel</p>
             <p class="text-xs text-slate-600">Cuadros y datos</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-3">
-          <svg class="h-10 w-10 shrink-0" viewBox="0 0 40 40" fill="none">
-            <rect width="40" height="40" rx="10" fill="#F3E8FF" />
-            <rect x="11" y="11" width="18" height="18" rx="3" fill="#7E22CE" />
-            <circle cx="16.5" cy="16.5" r="1.8" fill="#F3E8FF" />
-            <path d="M13 26l4.5-4.5 3.5 3.5 2.5-2.5 3.5 3.5H13z" fill="#D8B4FE" />
-          </svg>
+        <div class="flex items-center gap-3.5">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 ring-1 ring-indigo-200/80">
+            <svg class="h-6 w-6" viewBox="0 0 28 28" fill="none">
+              <rect x="4.5" y="5.5" width="19" height="17" rx="2.5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.6" />
+              <circle cx="10.5" cy="11.2" r="2" fill="#4F46E5" />
+              <path d="M7 19.5L12.5 14L16.5 18L19.2 15.3L22 19.5H7Z" fill="#4F46E5" fill-opacity="0.85" />
+            </svg>
+          </div>
           <div>
             <p class="text-sm font-extrabold text-slate-900">Imágenes</p>
             <p class="text-xs text-slate-600">Mapas y esquemas</p>
@@ -603,40 +624,53 @@
             <div class="flex items-center gap-3.5">
               @switch (arch.formato) {
                 @case ('pdf') {
-                  <svg class="h-8 w-8 shrink-0" viewBox="0 0 40 40" fill="none">
-                    <rect width="40" height="40" rx="9" fill="#FEE2E2" />
-                    <path d="M14 9h8l5 5v15a2 2 0 01-2 2H14a2 2 0 01-2-2V11a2 2 0 012-2z" fill="#DC2626" />
-                    <text x="19.5" y="26.5" text-anchor="middle" fill="white" font-size="7" font-weight="bold" font-family="sans-serif">PDF</text>
-                  </svg>
+                  <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-rose-50 ring-1 ring-rose-200/80">
+                    <svg class="h-5 w-5" viewBox="0 0 28 28" fill="none">
+                      <path d="M7 3.5H16.5L21.5 8.5V24.5H7V3.5Z" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.6" stroke-linejoin="round" />
+                      <path d="M16.5 3.5V8.5H21.5" stroke="#E11D48" stroke-width="1.6" stroke-linejoin="round" />
+                      <rect x="5" y="14.5" width="13" height="6.5" rx="1.5" fill="#E11D48" />
+                      <text x="11.5" y="19.1" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="4.4" font-weight="bold">PDF</text>
+                    </svg>
+                  </div>
                 }
                 @case ('word') {
-                  <svg class="h-8 w-8 shrink-0" viewBox="0 0 40 40" fill="none">
-                    <rect width="40" height="40" rx="9" fill="#DBEAFE" />
-                    <path d="M14 9h8l5 5v15a2 2 0 01-2 2H14a2 2 0 01-2-2V11a2 2 0 012-2z" fill="#1D4ED8" />
-                    <text x="19.5" y="26.5" text-anchor="middle" fill="white" font-size="6.5" font-weight="bold" font-family="sans-serif">DOCX</text>
-                  </svg>
+                  <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 ring-1 ring-blue-200/80">
+                    <svg class="h-5 w-5" viewBox="0 0 28 28" fill="none">
+                      <path d="M7 3.5H16.5L21.5 8.5V24.5H7V3.5Z" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6" stroke-linejoin="round" />
+                      <path d="M16.5 3.5V8.5H21.5" stroke="#2563EB" stroke-width="1.6" stroke-linejoin="round" />
+                      <rect x="4.5" y="14.5" width="14" height="6.5" rx="1.5" fill="#2563EB" />
+                      <text x="11.5" y="19.1" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="4" font-weight="bold">DOCX</text>
+                    </svg>
+                  </div>
                 }
                 @case ('ppt') {
-                  <svg class="h-8 w-8 shrink-0" viewBox="0 0 40 40" fill="none">
-                    <rect width="40" height="40" rx="9" fill="#FFEDD5" />
-                    <path d="M14 9h8l5 5v15a2 2 0 01-2 2H14a2 2 0 01-2-2V11a2 2 0 012-2z" fill="#EA580C" />
-                    <text x="19.5" y="26.5" text-anchor="middle" fill="white" font-size="6.5" font-weight="bold" font-family="sans-serif">PPTX</text>
-                  </svg>
+                  <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 ring-1 ring-amber-200/90">
+                    <svg class="h-5 w-5" viewBox="0 0 28 28" fill="none">
+                      <path d="M7 3.5H16.5L21.5 8.5V24.5H7V3.5Z" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round" />
+                      <path d="M16.5 3.5V8.5H21.5" stroke="#D97706" stroke-width="1.6" stroke-linejoin="round" />
+                      <rect x="4.5" y="14.5" width="14" height="6.5" rx="1.5" fill="#D97706" />
+                      <text x="11.5" y="19.1" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="4" font-weight="bold">PPTX</text>
+                    </svg>
+                  </div>
                 }
                 @case ('excel') {
-                  <svg class="h-8 w-8 shrink-0" viewBox="0 0 40 40" fill="none">
-                    <rect width="40" height="40" rx="9" fill="#D1FAE5" />
-                    <path d="M14 9h8l5 5v15a2 2 0 01-2 2H14a2 2 0 01-2-2V11a2 2 0 012-2z" fill="#047857" />
-                    <text x="19.5" y="26.5" text-anchor="middle" fill="white" font-size="6.5" font-weight="bold" font-family="sans-serif">XLSX</text>
-                  </svg>
+                  <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 ring-1 ring-emerald-200/80">
+                    <svg class="h-5 w-5" viewBox="0 0 28 28" fill="none">
+                      <path d="M7 3.5H16.5L21.5 8.5V24.5H7V3.5Z" fill="#ECFDF5" stroke="#059669" stroke-width="1.6" stroke-linejoin="round" />
+                      <path d="M16.5 3.5V8.5H21.5" stroke="#059669" stroke-width="1.6" stroke-linejoin="round" />
+                      <rect x="4.5" y="14.5" width="14" height="6.5" rx="1.5" fill="#059669" />
+                      <text x="11.5" y="19.1" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="4" font-weight="bold">XLSX</text>
+                    </svg>
+                  </div>
                 }
                 @default {
-                  <svg class="h-8 w-8 shrink-0" viewBox="0 0 40 40" fill="none">
-                    <rect width="40" height="40" rx="9" fill="#F3E8FF" />
-                    <rect x="11" y="11" width="18" height="18" rx="3" fill="#7E22CE" />
-                    <circle cx="16.5" cy="16.5" r="1.8" fill="#F3E8FF" />
-                    <path d="M13 26l4.5-4.5 3.5 3.5 2.5-2.5 3.5 3.5H13z" fill="#D8B4FE" />
-                  </svg>
+                  <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 ring-1 ring-indigo-200/80">
+                    <svg class="h-5 w-5" viewBox="0 0 28 28" fill="none">
+                      <rect x="4.5" y="5.5" width="19" height="17" rx="2.5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.6" />
+                      <circle cx="10.5" cy="11.2" r="2" fill="#4F46E5" />
+                      <path d="M7 19.5L12.5 14L16.5 18L19.2 15.3L22 19.5H7Z" fill="#4F46E5" fill-opacity="0.85" />
+                    </svg>
+                  </div>
                 }
               }
 
@@ -676,7 +710,6 @@
               Haz clic en cada tecnología para ver qué resuelve en el colegio
             </h2>
           </div>
-     
         </div>
 
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
@@ -829,75 +862,81 @@
   }
 
   <footer class="border-t border-slate-800 bg-[#0B2545] text-slate-300">
-  <div class="mx-auto max-w-7xl px-6 py-12">
-    <div class="grid grid-cols-1 gap-10 border-b border-white/10 pb-10 md:grid-cols-12">
-      <!-- Marca y contexto del colegio -->
-      <div class="space-y-4 md:col-span-5">
-        <a href="#inicio" class="inline-flex items-center gap-3 text-white">
-          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#D99B26]">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M12 3L2 8l10 5 10-5-10-5z" />
-              <path d="M6 10.5v5.5c0 2.1 2.7 4 6 4s6-1.9 6-4v-5.5" />
-              <path d="M21 8.5v7" />
-            </svg>
-          </div>
-          <div>
-            <p class="text-base font-extrabold tracking-tight">{{ colegio.nombre }}</p>
-            <p class="text-xs font-semibold text-[#D99B26]">{{ colegio.ciudad }} · Propuesta Académica</p>
-          </div>
-        </a>
+    <div class="mx-auto max-w-7xl px-6 py-12">
+      <div class="grid grid-cols-1 gap-10 border-b border-white/10 pb-10 md:grid-cols-12">
+        <!-- Marca, autoría y contexto del colegio -->
+        <div class="space-y-4 md:col-span-5">
+          <a href="#inicio" class="inline-flex items-center gap-3 text-white">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#D99B26]">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 3L2 8l10 5 10-5-10-5z" />
+                <path d="M6 10.5v5.5c0 2.1 2.7 4 6 4s6-1.9 6-4v-5.5" />
+                <path d="M21 8.5v7" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-base font-extrabold tracking-tight">{{ colegio.nombre }}</p>
+              <p class="text-xs font-semibold text-[#D99B26]">{{ colegio.ciudad }} · Propuesta Académica</p>
+            </div>
+          </a>
 
-        <p class="max-w-md text-xs leading-relaxed text-slate-300">
-          Plataforma web orientada a simplificar el registro de asistencia con notificación SMS al apoderado,
-          control de notas, carga docente por grado y sección, descarga de materiales y reportes en PDF.
-        </p>
+          <p class="max-w-md text-xs leading-relaxed text-slate-300">
+            Plataforma web orientada a simplificar el registro de asistencia con notificación SMS al apoderado,
+            control de notas, carga docente por grado y sección, descarga de materiales y reportes en PDF.
+          </p>
+
+          <div class="rounded-xl border border-white/10 bg-white/5 p-3.5 text-xs">
+            <p class="text-[10px] font-extrabold uppercase tracking-widest text-[#D99B26]">Propuesta elaborada por</p>
+            <p class="mt-0.5 font-bold text-white">{{ autor.nombre }}</p>
+            <p class="text-slate-300">{{ autor.profesion }} · Colegiado {{ autor.colegiatura }} · {{ autor.ciudad }}</p>
+          </div>
+        </div>
+
+        <!-- Navegación de secciones -->
+        <div class="space-y-3 md:col-span-3">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-white">
+            Secciones
+          </h3>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#vista-docente" class="transition hover:text-[#D99B26]">Para Docentes</a></li>
+            <li><a href="#funciones" class="transition hover:text-[#D99B26]">10 Funciones del Sistema</a></li>
+            <li><a href="#archivos" class="transition hover:text-[#D99B26]">Material de Clase</a></li>
+            <li><a href="#tecnologias" class="transition hover:text-[#D99B26]">Tecnología y Nube</a></li>
+            @if (mostrarPrecio()) {
+              <li><a href="#inversion" class="font-bold text-[#D99B26] transition hover:underline">Inversión</a></li>
+            }
+          </ul>
+        </div>
+
+        <!-- Reglas operativas y arquitectura -->
+        <div class="space-y-3 md:col-span-4">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-white">
+            Operación y Arquitectura
+          </h3>
+          <ul class="space-y-2.5 text-xs text-slate-300">
+            <li class="flex items-start gap-2">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D99B26]"></span>
+              <span>Asistencia diaria vinculada a aviso SMS para apoderados.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D99B26]"></span>
+              <span>Material de clase: subida docente y descarga exclusiva para alumnos.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D99B26]"></span>
+              <span>Base relacional PostgreSQL, backend Java y web Angular + Tailwind CSS.</span>
+            </li>
+          </ul>
+        </div>
       </div>
 
-      <!-- Navegación de secciones -->
-      <div class="space-y-3 md:col-span-3">
-        <h3 class="text-xs font-extrabold uppercase tracking-wider text-white">
-          Secciones
-        </h3>
-        <ul class="space-y-2 text-xs">
-          <li><a href="#vista-docente" class="transition hover:text-[#D99B26]">Para Docentes</a></li>
-          <li><a href="#funciones" class="transition hover:text-[#D99B26]">10 Funciones del Sistema</a></li>
-          <li><a href="#archivos" class="transition hover:text-[#D99B26]">Material de Clase</a></li>
-          <li><a href="#tecnologias" class="transition hover:text-[#D99B26]">Tecnología y Nube</a></li>
-          @if (mostrarPrecio()) {
-            <li><a href="#inversion" class="font-bold text-[#D99B26] transition hover:underline">Inversión</a></li>
-          }
-        </ul>
-      </div>
-
-      <!-- Reglas operativas y arquitectura -->
-      <div class="space-y-3 md:col-span-4">
-        <h3 class="text-xs font-extrabold uppercase tracking-wider text-white">
-          Operación y Arquitectura
-        </h3>
-        <ul class="space-y-2.5 text-xs text-slate-300">
-          <li class="flex items-start gap-2">
-            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D99B26]"></span>
-            <span>Asistencia diaria vinculada a aviso SMS para apoderados.</span>
-          </li>
-          <li class="flex items-start gap-2">
-            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D99B26]"></span>
-            <span>Material de clase: subida docente y descarga exclusiva para alumnos.</span>
-          </li>
-          <li class="flex items-start gap-2">
-            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D99B26]"></span>
-            <span>Base relacional PostgreSQL, backend Java y web Angular + Tailwind CSS.</span>
-          </li>
-        </ul>
+      <!-- Barra inferior legal/resumen -->
+      <div class="flex flex-col items-center justify-between gap-3 pt-6 text-xs text-slate-400 sm:flex-row">
+        <p>{{ autor.nombre }} · {{ autor.profesion }} · {{ autor.colegiatura }}</p>
+        <p>{{ colegio.nombre }} · {{ colegio.ciudad }}</p>
       </div>
     </div>
-
-    <!-- Barra inferior legal/resumen -->
-    <div class="flex flex-col items-center justify-between gap-3 pt-6 text-xs text-slate-400 sm:flex-row">
-      <p>{{ colegio.nombre }} · {{ colegio.ciudad }}</p>
-      <p>PostgreSQL · Java · Angular · Tailwind CSS</p>
-    </div>
-  </div>
-</footer>
+  </footer>
 </div>
 
 <router-outlet></router-outlet>
