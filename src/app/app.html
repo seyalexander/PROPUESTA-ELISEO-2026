@@ -818,12 +818,76 @@
     </section>
   }
 
-  <footer class="border-t border-slate-200 bg-white py-8 text-xs text-slate-600">
-    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 sm:flex-row">
-      <p class="font-bold text-[#0B2545]">{{ colegio.nombre }} · {{ colegio.ciudad }}</p>
+  <footer class="border-t border-slate-800 bg-[#0B2545] text-slate-300">
+  <div class="mx-auto max-w-7xl px-6 py-12">
+    <div class="grid grid-cols-1 gap-10 border-b border-white/10 pb-10 md:grid-cols-12">
+      <!-- Marca y contexto del colegio -->
+      <div class="space-y-4 md:col-span-5">
+        <a href="#inicio" class="inline-flex items-center gap-3 text-white">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#D99B26]">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 3L2 8l10 5 10-5-10-5z" />
+              <path d="M6 10.5v5.5c0 2.1 2.7 4 6 4s6-1.9 6-4v-5.5" />
+              <path d="M21 8.5v7" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-base font-extrabold tracking-tight">{{ colegio.nombre }}</p>
+            <p class="text-xs font-semibold text-[#D99B26]">{{ colegio.ciudad }} · Propuesta Académica</p>
+          </div>
+        </a>
+
+        <p class="max-w-md text-xs leading-relaxed text-slate-300">
+          Plataforma web orientada a simplificar el registro de asistencia con notificación SMS al apoderado,
+          control de notas, carga docente por grado y sección, descarga de materiales y reportes en PDF.
+        </p>
+      </div>
+
+      <!-- Navegación de secciones -->
+      <div class="space-y-3 md:col-span-3">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-white">
+          Secciones
+        </h3>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#vista-docente" class="transition hover:text-[#D99B26]">Para Docentes</a></li>
+          <li><a href="#funciones" class="transition hover:text-[#D99B26]">10 Funciones del Sistema</a></li>
+          <li><a href="#archivos" class="transition hover:text-[#D99B26]">Material de Clase</a></li>
+          <li><a href="#tecnologias" class="transition hover:text-[#D99B26]">Tecnología y Nube</a></li>
+          @if (mostrarPrecio()) {
+            <li><a href="#inversion" class="font-bold text-[#D99B26] transition hover:underline">Inversión</a></li>
+          }
+        </ul>
+      </div>
+
+      <!-- Reglas operativas y arquitectura -->
+      <div class="space-y-3 md:col-span-4">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-white">
+          Operación y Arquitectura
+        </h3>
+        <ul class="space-y-2.5 text-xs text-slate-300">
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D99B26]"></span>
+            <span>Asistencia diaria vinculada a aviso SMS para apoderados.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D99B26]"></span>
+            <span>Material de clase: subida docente y descarga exclusiva para alumnos.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D99B26]"></span>
+            <span>Base relacional PostgreSQL, backend Java y web Angular + Tailwind CSS.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Barra inferior legal/resumen -->
+    <div class="flex flex-col items-center justify-between gap-3 pt-6 text-xs text-slate-400 sm:flex-row">
+      <p>{{ colegio.nombre }} · {{ colegio.ciudad }}</p>
       <p>PostgreSQL · Java · Angular · Tailwind CSS</p>
     </div>
-  </footer>
+  </div>
+</footer>
 </div>
 
 <router-outlet></router-outlet>
